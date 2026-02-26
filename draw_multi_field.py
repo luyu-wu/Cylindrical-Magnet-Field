@@ -106,4 +106,6 @@ ax.set_ylim(-grid_size / 2, grid_size / 2)
 
 # plt.tight_layout()
 print("Finished")
+plt.tight_layout()
+plt.savefig("test.png",transparent=True)
 plt.show()

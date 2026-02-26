@@ -7,8 +7,11 @@ from tqdm import tqdm
 
 import bfield
 
+#import matplotlib.style as mplstyle
+#mplstyle.use('fast')
+
 v_steps = 100  # circles around the magnet
-cir_steps = 24  # steps around the circle
+cir_steps = 16  # steps around the circle
 
 a = 0.005  # radius of the magnet in meters
 b = 0.08  # length of the magnet in meters
@@ -82,4 +85,5 @@ ax.set_ylim(-grid_size / 2, grid_size / 2)
 
 # plt.tight_layout()
 print("Finished")
-plt.show()
+plt.tight_layout()
+plt.savefig("test.png",transparent=True)

@@ -17,8 +17,11 @@ gcc -O3 -march=native -ffast-math -fPIC -shared bfield_library.c -lm -o libbfiel
 ```
 
 bfield.py and lorentz.py are wrappers for this shared library (they work the same as before, essentially a compatibility layer).
-The speedup can be well over 10x in some cases!
+The speedup can be well over 100x in some cases!
 
+![image](Plots/test.png)
+
+## Import Instructions
 ```python
 import bfield
 
