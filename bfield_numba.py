@@ -6,87 +6,41 @@ This solution uses a bound current line integral approximation, numerically inte
 
 ## MODULES
 import numpy as np
-from numba import njit, prange
+from numba import njit
 
 # X AND Y ARE PLANAR DIRECTIONS, Z IS VERTICAL
 
-
 @njit(cache=True)
 def solution(
-    position=np.array([0, 0, 1]),
+    position=np.array([0.0, 0.0, 1.0]),
     mradius=0.005,
     mheight=0.003,
     moment=1.0,
-    accuracy=[10, 2],
+    accuracy=[10, 16],
 ):
     field = np.zeros(3)
-    point = np.linspace(0, 2 * np.pi, accuracy[1])
+    n_z   = accuracy[0]
+    n_phi = accuracy[1]
+    dz    = mheight / n_z
+    dphi  = 2 * np.pi / n_phi
+    if mheight == 0:
+        heights = np.zeros(1)
+        I_slice = moment / (np.pi * mradius**2)
+    else:
+        n_z     = accuracy[0]
+        dz      = mheight / n_z
+        K       = moment / (np.pi * mradius**2 * mheight)
+        I_slice = K * dz
+        heights = np.linspace(-mheight / 2 + dz / 2, mheight / 2 - dz / 2, n_z)
 
-    for h in np.linspace(-mheight / 2, mheight / 2, accuracy[0]):
-        for rad in prange(1, accuracy[1]):
-            v1 = np.array(
-                [np.cos(point[rad - 1]) * mradius, np.sin(point[rad - 1]) * mradius, h]
-            )
-            v2 = np.array(
-                [np.cos(point[rad]) * mradius, np.sin(point[rad]) * mradius, h]
-            )
+    for h in heights:
+        for p in range(n_phi):
+            phi1 = p * dphi
+            phi2 = (p + 1) * dphi
+            v1 = np.array([np.cos(phi1) * mradius, np.sin(phi1) * mradius, h])
+            v2 = np.array([np.cos(phi2) * mradius, np.sin(phi2) * mradius, h])
+            dl = v2 - v1
+            r  = position - (v1 + v2) / 2
+            field += np.cross(dl, r) / (np.linalg.norm(r) ** 3)
 
-            r = position - (v1 + v2) / 2
-            field += np.cross((v2 - v1), r) / (np.linalg.norm(r) ** 3)
-
-    return (field * moment) / (accuracy[0] * 2 * np.pi * (mradius**2) * 1e7)
-
-
-import ctypes
-import os
-
-import numpy as np
-
-# Load shared library
-_lib = ctypes.CDLL(os.path.abspath("./libbfield.so"))
-
-# Define argument types
-_lib.bfield.argtypes = [
-    ctypes.c_double,  # px
-    ctypes.c_double,  # py
-    ctypes.c_double,  # pz
-    ctypes.c_double,  # mradius
-    ctypes.c_double,  # mheight
-    ctypes.c_double,  # moment
-    ctypes.c_int,  # h_acc
-    ctypes.c_int,  # r_acc
-    ctypes.POINTER(ctypes.c_double),  # output array
-]
-
-_lib.bfield.restype = None
-
-
-def bfield_compiled(
-    position=np.array([0.0, 0.0, 0.01]),
-    mradius=0.005,
-    mheight=0.003,
-    moment=1.0,
-    accuracy=(100, 200),
-):
-    """
-    Fast shared-library magnetic field computation.
-    """
-
-    px, py, pz = map(float, position)
-    h_acc, r_acc = accuracy
-
-    out = np.zeros(3, dtype=np.float64)
-
-    _lib.bfield(
-        px,
-        py,
-        pz,
-        mradius,
-        mheight,
-        moment,
-        int(h_acc),
-        int(r_acc),
-        out.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),
-    )
-
-    return out
+    return field * (1e-7 * I_slice)

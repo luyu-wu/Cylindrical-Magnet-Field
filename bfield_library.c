@@ -25,8 +25,8 @@ void bfield(
         sin_table[i] = sin(angle);
     }
 
-    double hstep = mheight / (h_acc - 1);
-    double hstart = -mheight / 2.0;
+    double hstep = mheight / h_acc;
+    double hstart = -mheight / 2.0 + hstep / 2.0;
 
     for (int h_i = 0; h_i < h_acc; h_i++) {
 
@@ -59,8 +59,7 @@ void bfield(
         }
     }
 
-    double modifier = moment / (h_acc * 2.0 * pi * mradius * mradius * 1e7);
-
+    double modifier = (moment * hstep) / (mheight * pi * mradius * mradius * 1e7);
     out[0] = fx * modifier;
     out[1] = fy * modifier;
     out[2] = fz * modifier;

@@ -57,7 +57,7 @@ print("\n\033[1mCompiled B-Field Benchmark\033[0m")
 t0 = time.perf_counter()
 
 for _ in range(length):
-    bfield_comp.solution(
+    bfield.solution(
         position=np.array([0, 0, 0.1]),
         mradius=0.005,
         mheight=0.002,

@@ -16,6 +16,7 @@ from numpy import linalg as la
 pi = np.pi
 ## Variables
 
+
 print(
     "\n\033[1mWelcome to Magnetic Assist Force Solution\033[0m\nKindly wait while the simulation is run!\n"
 )
@@ -23,7 +24,7 @@ print(
 
 drawOrientation = False
 # Geometry
-height = 0.06  # height of magnet above lower magnet in cm (lowest point)
+height = 0.03  # height of magnet above lower magnet in cm (lowest point)
 length = 0.24  # length of string in cm
 magnet_pos = np.array([0])
 moment = 1

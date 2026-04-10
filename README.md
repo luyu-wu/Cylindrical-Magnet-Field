@@ -12,8 +12,8 @@ i wrote it for IYPT so if u end up using it for some YPT around the world pls le
 The entire module has been rewritten in C (for funsies since I'm learning more C right now anyways).
 Please compile with the following commands (or equivalent):
 ```shell
-gcc -O3 -fPIC -shared -ffast-math lorentz_library.c bfield_library.c -lm -o liblorentz.so
 gcc -O3 -march=native -ffast-math -fPIC -shared bfield_library.c -lm -o libbfield.so
+gcc -O3 -fPIC -shared -ffast-math lorentz_library.c bfield_library.c -lm -o liblorentz.so
 ```
 
 bfield.py and lorentz.py are wrappers for this shared library (they work the same as before, essentially a compatibility layer).

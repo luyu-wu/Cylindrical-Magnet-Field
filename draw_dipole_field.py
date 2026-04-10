@@ -46,12 +46,11 @@ stream = ax.streamplot(
     Z,
     Bx,
     Bz,
-    density=1,
+    density=2,
     color=B_mag,
     cmap="viridis",
     linewidth=1,
-    arrowsize=0,
-    broken_streamlines=False,
+    arrowsize=1,
 )
 
 # Add colorbar

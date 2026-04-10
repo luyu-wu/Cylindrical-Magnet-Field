@@ -44,9 +44,9 @@ static void transformCircle(const double *orientation, double rad, double mradiu
 
     double dot = ax * cpx + ay * cpy + az * cpz;
 
-    out[0] = cpx * cos_theta + crx * sin_theta + ax * dot * (1.0 - cos_theta)*mradius;
-    out[1] = cpy * cos_theta + cry * sin_theta + ay * dot * (1.0 - cos_theta)*mradius;
-    out[2] = cpz * cos_theta + crz * sin_theta + az * dot * (1.0 - cos_theta)*mradius;
+    out[0] = cpx * cos_theta + crx * sin_theta + ax * dot * (1.0 - cos_theta);
+    out[1] = cpy * cos_theta + cry * sin_theta + ay * dot * (1.0 - cos_theta);
+    out[2] = cpz * cos_theta + crz * sin_theta + az * dot * (1.0 - cos_theta);
 }
 
 void lorentz_force(
@@ -64,7 +64,6 @@ void lorentz_force(
     const double pi = 3.141592653589793;
 
     double fx = 0.0, fy = 0.0, fz = 0.0;
-
     double *angles = malloc((r_acc) * sizeof(double));
     for (int i = 0; i < r_acc; i++) {
         angles[i] = i * (2.0 * pi / (r_acc - 1));
@@ -92,9 +91,9 @@ void lorentz_force(
             field
         );
 
-        double dlx = v2[0] - v1[0];
-        double dly = v2[1] - v1[1];
-        double dlz = v2[2] - v1[2];
+        double dlx = mradius * (v2[0] - v1[0]);
+        double dly = mradius * (v2[1] - v1[1]);
+        double dlz = mradius * (v2[2] - v1[2]);
 
         fx += dly * field[2] - dlz * field[1];
         fy += dlz * field[0] - dlx * field[2];
@@ -103,7 +102,7 @@ void lorentz_force(
 
     free(angles);
 
-    double scale = moment2 / (2.0 * pi * mradius * mradius);
+    double scale = moment2 / (pi * mradius2 * mradius2);
     out[0] = fx * scale;
     out[1] = fy * scale;
     out[2] = fz * scale;

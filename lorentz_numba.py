@@ -2,7 +2,7 @@
 
 ## MODULES
 import numpy as np
-from numba import njit, prange
+from numba import njit
 
 import bfield_numba as bfield  # UPDATE AS NEEDED
 
@@ -47,7 +47,7 @@ def solution(
     force = np.zeros(3)
     point = np.linspace(0, 2 * np.pi, accuracy[1])
 
-    for rad in prange(1, accuracy[1]):
+    for rad in range(1, accuracy[1]):
         v1 = transformCircle(orientation, point[rad - 1])
         v2 = transformCircle(orientation, point[rad])
 
@@ -63,4 +63,4 @@ def solution(
 
         force += np.cross(dl, field)
 
-    return (force * moment2) / (2 * np.pi * (mradius**2))  # force, current, rad
+    return (force * moment2) / (np.pi * mradius2**2)
