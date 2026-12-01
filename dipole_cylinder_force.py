@@ -6,7 +6,7 @@ from numpy import linalg as la
 import bfield
 import lorentz
 
-a = 0.01        # radius  (m)
+a = 0.05        # radius  (m)
 b = 0.001       # length  (m)
 m = 1           # magnetic moment magnitude (A·m²)
 

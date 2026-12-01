@@ -14,11 +14,11 @@ v_steps = 100  # circles around the magnet
 cir_steps = 16  # steps around the circle
 
 a = 0.005  # radius of the magnet in meters
-b = 0.08  # length of the magnet in meters
+b = 0.04  # length of the magnet in meters
 m = 0.564
 
 grid = 200
-grid_size = 0.125
+grid_size = 0.05
 x = np.linspace(-grid_size / 2, grid_size / 2, grid)
 z = np.linspace(-grid_size / 2, grid_size / 2, grid)
 
